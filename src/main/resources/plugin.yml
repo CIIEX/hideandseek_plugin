@@ -1,0 +1,25 @@
+name: HunterAndHider
+version: '${version}'
+main: ru.server.hunterandhider.HunterAndHider
+api-version: '1.21'
+description: Hide and Seek with Hunters and Hiders
+author: HunterAndHider Team
+website: https://example.com
+
+commands:
+  hs:
+    description: HunterAndHider main command
+    usage: /hs <join|team|teams|start|end|setspawn|status|reload|give|cleanup>
+    aliases: [hideandseek]
+    permission: hunterandhider.use
+    permission-message: '&cУ вас нет прав для использования этой команды.'
+
+permissions:
+  hunterandhider.use:
+    description: Allows opening the team selection menu
+    default: true
+  hunterandhider.admin:
+    description: Allows managing teams, rounds and spawns
+    default: op
+    children:
+      hunterandhider.use: true

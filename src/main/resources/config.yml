@@ -1,0 +1,87 @@
+# HunterAndHider configuration
+# All balance values can be changed here and reloaded with /hs reload.
+
+settings:
+  # Language for messages.yml (ru or en).
+  language: ru
+  # Print additional diagnostic information to the console.
+  debug: false
+
+teams:
+  # Maximum number of players in the Hunters team.
+  max-hunters: 10
+  # Maximum number of players in the Hiders team.
+  max-hiders: 30
+  # Whether players may choose a team themselves before a round.
+  allow-player-selection: true
+  # Whether players may change team while a round is running.
+  allow-team-switch-during-round: false
+  # Whether players on the same team can damage each other.
+  friendly-fire: false
+
+round:
+  # Rounds are started and ended manually by an administrator.
+  manual-start: true
+  manual-end: true
+  # Spawn points. Use /hs setspawn lobby|hunter|hider to set them.
+  # Format: world;x;y;z;yaw;pitch
+  lobby-spawn: null
+  hunter-spawn: null
+  hider-spawn: null
+
+decoy:
+  enabled: true
+  max-active-per-player: 1
+  lifetime-seconds: 30
+  cooldown-seconds: 60
+  disappear-on-hit: true
+
+trap:
+  enabled: true
+  starting-amount: 2
+  detection-radius: 4.0
+  glow-duration-seconds: 5
+  lifetime-seconds: 120
+  check-interval-ticks: 5
+  one-time-use: true
+
+hunter-speed:
+  enabled: true
+  requires-exactly-one-hunter: true
+  initial-delay-seconds: 60
+  after-hit-delay-seconds: 300
+  increase-interval-seconds: 60
+  max-level: 5
+
+heartbeat:
+  enabled: true
+  detection-radius: 20.0
+  max-intensity-distance: 3.0
+  max-interval-ms: 1200
+  min-interval-ms: 350
+  min-volume: 0.15
+  max-volume: 1.0
+  # Vanilla sound key.
+  sound: entity.warden.heartbeat
+
+stress:
+  enabled: true
+  detection-radius: 20.0
+  max-intensity-distance: 3.0
+  max-freeze-ticks: 120
+  # Freeze ticks added or removed per update (every 5 ticks).
+  transition-speed: 4
+  prevent-freezing-damage: true
+
+hider-damage-boost:
+  enabled: true
+  amplifier: 0
+  duration-seconds: 3
+  show-particles: false
+  show-icon: true
+
+blindness:
+  enabled: true
+  radius: 5.0
+  duration-seconds: 10
+  uses-per-round: 1
