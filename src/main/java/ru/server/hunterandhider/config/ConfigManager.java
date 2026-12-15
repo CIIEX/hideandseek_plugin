@@ -1,6 +1,9 @@
 package ru.server.hunterandhider.config;
 
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.server.hunterandhider.HunterAndHider;
 import ru.server.hunterandhider.util.LocationUtil;
@@ -147,7 +150,7 @@ public final class ConfigManager {
         }
         heartbeatMinVolume = readDouble("heartbeat.min-volume", 0.15, 0.0, 10.0);
         heartbeatMaxVolume = readDouble("heartbeat.max-volume", 1.0, 0.0, 10.0);
-        heartbeatSound = readString("heartbeat.sound", "entity.warden.heartbeat");
+        heartbeatSound = normalizeSound(readString("heartbeat.sound", "entity.warden.heartbeat"));
 
         stressEnabled = readBoolean("stress.enabled", true);
         stressDetectionRadius = readDouble("stress.detection-radius", 20.0, 1.0, 64.0);
@@ -254,6 +257,30 @@ public final class ConfigManager {
     private void warn(String path, Object value, Object fallback) {
         plugin.getLogger().warning("Config: invalid value '" + value + "' at '" + path
                 + "'. Using safe default: " + fallback);
+    }
+
+    /**
+     * Resolves the heartbeat sound to a vanilla sound key. Accepts both a
+     * namespaced key ({@code entity.warden.heartbeat}) and the enum-style
+     * constant name documented in the specification
+     * ({@code ENTITY_WARDEN_HEARTBEAT}). Unresolvable values fall back to the
+     * vanilla Warden heartbeat with a warning.
+     */
+    private String normalizeSound(String raw) {
+        String value = raw.trim();
+        NamespacedKey direct = NamespacedKey.fromString(value.toLowerCase(Locale.ROOT));
+        if (direct != null && Registry.SOUNDS.get(direct) != null) {
+            return direct.toString();
+        }
+        String upper = value.toUpperCase(Locale.ROOT);
+        for (Sound sound : Registry.SOUNDS) {
+            NamespacedKey key = sound.getKey();
+            if (key.getKey().replace('.', '_').toUpperCase(Locale.ROOT).equals(upper)) {
+                return key.toString();
+            }
+        }
+        warn("heartbeat.sound", raw, "entity.warden.heartbeat");
+        return "entity.warden.heartbeat";
     }
 
     public void setSpawn(String key, Location location) {

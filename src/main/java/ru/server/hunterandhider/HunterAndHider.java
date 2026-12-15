@@ -129,17 +129,6 @@ public final class HunterAndHider extends JavaPlugin {
         pluginManager.registerEvents(new InventoryListener(this), this);
         pluginManager.registerEvents(new EntityListener(this), this);
         pluginManager.registerEvents(new ItemListener(this), this);
-        // TEMP DEBUG (remove after P18 diagnosis): log every PlayerInteractEvent
-        pluginManager.registerEvents(new org.bukkit.event.Listener() {
-            @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.LOWEST, ignoreCancelled = false)
-            public void onAnyInteract(org.bukkit.event.player.PlayerInteractEvent e) {
-                getLogger().info("[DEBUG-PIE] player=" + e.getPlayer().getName()
-                        + " hand=" + e.getHand() + " action=" + e.getAction()
-                        + " item=" + (e.getItem() != null ? e.getItem().getType() : "null")
-                        + " block=" + (e.getClickedBlock() != null ? e.getClickedBlock().getType() : "null")
-                        + " cancelled=" + e.isCancelled());
-            }
-        }, this);
     }
 
     private void registerCommands() {

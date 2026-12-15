@@ -1,6 +1,7 @@
 package ru.server.hunterandhider.item;
 
 import org.bukkit.block.Block;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -22,15 +23,14 @@ public final class ItemListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
-        // TEMP DEBUG (remove after P18 diagnosis)
-        plugin.getLogger().info("[DEBUG-ITEM] interact player=" + event.getPlayer().getName()
-                + " hand=" + event.getHand() + " action=" + event.getAction()
-                + " item=" + (event.getItem() != null ? event.getItem().getType() : "null")
-                + " hasMeta=" + (event.getItem() != null && event.getItem().hasItemMeta())
-                + " cancelled=" + event.isCancelled());
         if (event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        // Paper 1.21.11 pre-cancels useInteractedBlock (isCancelled()==true) even
+        // when item use is allowed, so ignoreCancelled cannot be used here.
+        if (event.useItemInHand() == Event.Result.DENY) {
             return;
         }
         Action action = event.getAction();
@@ -39,8 +39,6 @@ public final class ItemListener implements Listener {
         }
         ItemStack item = event.getItem();
         ItemType type = plugin.getItemFactory().identifyCustomItem(item);
-        // TEMP DEBUG (remove after P18 diagnosis)
-        plugin.getLogger().info("[DEBUG-ITEM] identified=" + type);
         if (type == null) {
             return;
         }

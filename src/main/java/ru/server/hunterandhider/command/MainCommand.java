@@ -235,7 +235,7 @@ public final class MainCommand implements CommandExecutor, TabCompleter {
         }
         ItemType type = ItemType.fromString(args[2]);
         if (type == null) {
-            plugin.getMessageManager().send(sender, "item.unknown", "%item%", args[3]);
+            plugin.getMessageManager().send(sender, "item.unknown", "%item%", args[2]);
             return;
         }
         target.getInventory().addItem(plugin.getItemFactory().create(type));
